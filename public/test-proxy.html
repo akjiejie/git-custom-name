@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API代理测试</title>
+</head>
+<body>
+    <h1>API代理测试</h1>
+    <button onclick="testProxy()">测试代理</button>
+    <div id="result"></div>
+
+    <script>
+        async function testProxy() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '正在测试...';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: 'admin',
+                        password: '123456'
+                    })
+                });
+
+                const data = await response.json();
+                resultDiv.innerHTML = `
+                    <p style="color: green">✅ 代理工作正常！</p>
+                    <p>状态码: ${response.status}</p>
+                    <p>响应数据: ${JSON.stringify(data, null, 2)}</p>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p style="color: red">❌ 代理测试失败！</p>
+                    <p>错误信息: ${error.message}</p>
+                    <p>当前URL: ${window.location.href}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
